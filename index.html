@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank UI - Complete Banking</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="login-page" id="login-page">
+        <div class="login-container">
+            <div class="login-logo">
+                <h1>Bank<span>UI</span></h1>
+            </div>
+            <form id="login-form">
+                <h2>Sign in to your account</h2>
+                <div class="form-group">
+                    <label for="login-email">Email Address</label>
+                    <input type="email" id="login-email" value="john.doe@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" value="password123" required>
+                </div>
+                <button type="submit" class="btn-primary">Sign In</button>
+                <p class="login-hint">Use email: john.doe@email.com, password: password123</p>
+            </form>
+        </div>
+    </div>
+
+    <div class="main-app" id="main-app" style="display: none;">
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <h1>Bank<span>UI</span></h1>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#" class="nav-link active" data-page="dashboard"><span class="nav-icon">🏠</span> Dashboard</a></li>
+                    <li><a href="#" class="nav-link" data-page="accounts"><span class="nav-icon">💳</span> Accounts</a></li>
+                    <li><a href="#" class="nav-link" data-page="transfer"><span class="nav-icon">💸</span> Transfer Money</a></li>
+                    <li><a href="#" class="nav-link" data-page="payments"><span class="nav-icon">💵</span> Payments</a></li>
+                    <li><a href="#" class="nav-link" data-page="transactions"><span class="nav-icon">📊</span> Transactions</a></li>
+                    <li><a href="#" class="nav-link" data-page="settings"><span class="nav-icon">⚙️</span> Settings</a></li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <button id="logout-btn" class="btn-logout"><span class="nav-icon">🚪</span> Logout</button>
+            </div>
+        </aside>
+
+        <main class="content-area">
+            <header class="top-header">
+                <div class="header-left">
+                    <h2 class="page-title" id="page-title">Dashboard</h2>
+                </div>
+                <div class="header-right">
+                    <div class="user-profile">
+                        <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=professional%20user%20avatar&image_size=square" alt="User Avatar" class="avatar">
+                        <div class="user-details">
+                            <span class="user-name" id="header-user-name">John Doe</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <div id="dashboard-page" class="page">
+                    <div class="welcome-section">
+                        <h2>Welcome back, <span id="user-name">John Doe</span>!</h2>
+                        <p>Manage your accounts and track your finances</p>
+                    </div>
+                    <div class="accounts-grid" id="accounts-grid"></div>
+                    <div class="section">
+                        <h3>Recent Transactions</h3>
+                        <div class="transactions-list" id="transactions-list"></div>
+                    </div>
+                </div>
+
+                <div id="accounts-page" class="page" style="display: none;">
+                    <div class="section">
+                        <h3>All Accounts</h3>
+                        <div class="accounts-grid" id="all-accounts-grid"></div>
+                    </div>
+                </div>
+
+                <div id="transfer-page" class="page" style="display: none;">
+                    <div class="section">
+                        <h3>Transfer Money</h3>
+                        <form id="transfer-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="transfer-from">From Account</label>
+                                    <select id="transfer-from" required></select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="transfer-to">To Account</label>
+                                    <select id="transfer-to" required></select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="transfer-amount">Amount</label>
+                                <input type="number" id="transfer-amount" step="0.01" min="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="transfer-note">Note (Optional)</label>
+                                <input type="text" id="transfer-note" placeholder="Add a note">
+                            </div>
+                            <button type="submit" class="btn-primary">Transfer</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div id="payments-page" class="page" style="display: none;">
+                    <div class="section">
+                        <h3>Make a Payment</h3>
+                        <form id="payment-form">
+                            <div class="form-group">
+                                <label for="payment-from">From Account</label>
+                                <select id="payment-from" required></select>
+                            </div>
+                            <div class="form-group">
+                                <label for="payment-recipient">Recipient</label>
+                                <input type="text" id="payment-recipient" placeholder="Recipient name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="payment-amount">Amount</label>
+                                <input type="number" id="payment-amount" step="0.01" min="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="payment-note">Note (Optional)</label>
+                                <input type="text" id="payment-note" placeholder="What's this payment for?">
+                            </div>
+                            <button type="submit" class="btn-primary">Pay Now</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div id="transactions-page" class="page" style="display: none;">
+                    <div class="section">
+                        <div class="section-header">
+                            <h3>All Transactions</h3>
+                            <div class="filters">
+                                <input type="text" id="search-transactions" placeholder="Search transactions...">
+                                <select id="filter-type">
+                                    <option value="all">All Types</option>
+                                    <option value="credit">Credit</option>
+                                    <option value="debit">Debit</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="transactions-list" id="all-transactions-list"></div>
+                    </div>
+                </div>
+
+                <div id="settings-page" class="page" style="display: none;">
+                    <div class="section">
+                        <h3>Account Settings</h3>
+                        <form id="settings-form">
+                            <div class="form-group">
+                                <label for="settings-name">Full Name</label>
+                                <input type="text" id="settings-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="settings-email">Email Address</label>
+                                <input type="email" id="settings-email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="settings-phone">Phone Number</label>
+                                <input type="tel" id="settings-phone" required>
+                            </div>
+                            <button type="submit" class="btn-primary">Save Changes</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal" id="success-modal">
+        <div class="modal-content">
+            <div class="modal-icon">✅</div>
+            <h3 id="modal-title">Success!</h3>
+            <p id="modal-message">Your action has been completed.</p>
+            <button class="btn-primary" id="close-modal-btn">Okay</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
